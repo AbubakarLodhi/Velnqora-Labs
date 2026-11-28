@@ -1,0 +1,3 @@
+# Offline 3D render tooling and local test output aren't part of the site
+tools
+.playwright-mcp
