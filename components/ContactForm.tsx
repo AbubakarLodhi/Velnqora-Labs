@@ -120,7 +120,6 @@ export function ContactForm({ defaultEmail = "" }: { defaultEmail?: string }) {
       <input type="hidden" name="access_key" value={web3Key} />
       <input type="hidden" name="subject" value={subject} />
       <input type="checkbox" name="botcheck" hidden tabIndex={-1} />
-      <p className="form-note">Web3Forms forwards your enquiry to our team. Please leave out passwords and sensitive information.</p>
       <div className="form-grid">
         <div className="field">
           <label htmlFor="cf-name">Name</label>
