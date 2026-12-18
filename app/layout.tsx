@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "Velnqora Labs | Digital Technology Agency", template: "%s | Velnqora Labs" },
   description:
-    "A digital technology agency building custom websites, mobile applications, AI and machine learning solutions, and digital marketing strategies.",
+    "A digital technology agency building custom websites, mobile applications, AI automation, machine learning solutions, and digital marketing strategies.",
   openGraph: {
     type: "website",
     locale: "en_US",

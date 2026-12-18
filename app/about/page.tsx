@@ -46,8 +46,8 @@ export default function AboutPage() {
           </div>
           <div className="about-copy">
             <p className="lead">
-              Velnqora Labs is a digital technology and software development agency working across web development, mobile apps, AI and machine
-              learning, and digital marketing.
+              Velnqora Labs is a digital technology and software development agency working across web development, mobile apps, AI automation,
+              machine learning, and digital marketing.
             </p>
             <p>
               We work with startups, entrepreneurs, and businesses at different stages. Our focus is understanding what you need to achieve, bringing

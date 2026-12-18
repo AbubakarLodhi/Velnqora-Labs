@@ -84,15 +84,15 @@ export const services: Service[] = [
     slug: "ai-machine-learning",
     number: "03",
     title: "AI & Machine Learning",
-    summary: "Practical AI and machine learning solutions for specific, well-defined business needs.",
+    summary: "Build AI features that answer questions from your documents, forecast demand or identify patterns in your data.",
     description:
-      "We identify where intelligent software can genuinely help, then design and build solutions that fit your data, workflows, and risk requirements—from generative AI features to predictive analytics and business automation.",
+      "We identify where intelligent software can genuinely help, then design and build solutions that fit your data, workflows, and risk requirements—from generative AI features to predictive analytics.",
     challenges: ["Repetitive work that takes attention from higher-value tasks", "Unclear AI ideas without a practical first use case", "Business data that is difficult to turn into useful signals"],
     capabilities: [
       "AI-powered applications and generative AI integration",
       "AI chatbots and virtual assistants",
       "Machine learning and predictive analytics",
-      "Workflow automation and custom AI solutions",
+      "Document search and information retrieval",
     ],
     benefits: ["Less manual effort in suitable workflows", "Faster access to relevant information", "A measured, responsible path from experiment to useful tool"],
     process: ["Select a specific problem and define safeguards", "Check data readiness and solution fit", "Prototype and evaluate with real workflows", "Integrate, monitor, and improve"],
@@ -100,8 +100,27 @@ export const services: Service[] = [
     imageAlt: "Data visualisation on a screen during an analytics review",
   },
   {
-    slug: "digital-marketing",
+    slug: "ai-automation",
     number: "04",
+    title: "AI Automation",
+    summary: "Connect your inbox, CRM and business apps to route leads, update records and draft replies for review.",
+    description:
+      "When a new enquiry arrives, an AI workflow can identify what the customer needs, update your CRM and prepare a reply. Your team reviews the draft before it goes out and handles anything the system flags as uncertain.",
+    challenges: ["Leads get missed in a shared inbox", "Teams copy the same details between tools", "Support staff spend hours sorting routine requests"],
+    capabilities: [
+      "Lead qualification and routing from forms and email",
+      "Data extraction from invoices and other documents",
+      "CRM updates and follow-up reminders",
+      "Support ticket classification and draft replies for approval",
+    ],
+    benefits: ["Less manual data entry", "A clear owner for each enquiry", "Human review for exceptions and sensitive decisions"],
+    process: ["Map one repetitive task with your team", "Connect the tools and define approval rules", "Test common cases and exceptions with sample data", "Launch gradually and monitor errors and time saved"],
+    image: "/images/assistant.webp",
+    imageAlt: "AI support assistant helping a customer troubleshoot a connection on a phone",
+  },
+  {
+    slug: "digital-marketing",
+    number: "05",
     title: "Digital Marketing",
     summary: "A considered marketing strategy that connects the right audience with your offer.",
     description:
@@ -333,7 +352,7 @@ export const faqs = [
   },
   {
     q: "What happens after I submit the contact form?",
-    a: "The form on this website currently validates in your browser and does not transmit submissions. A contact backend needs to be connected before launch.",
+    a: "You will see a confirmation on the contact page after submitting your enquiry. Our team reviews your project and follows up using the email address you provided.",
   },
 ];
 

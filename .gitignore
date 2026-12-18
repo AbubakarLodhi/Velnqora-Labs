@@ -10,3 +10,4 @@ tools/build-3d/node_modules
 tools/build-3d/frames
 
 .next-verification/
+config.bat
