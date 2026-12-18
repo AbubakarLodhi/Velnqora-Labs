@@ -3,9 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CaseCard, CTABand, ProcessSteps, SectionHead } from "@/components/Blocks";
 import { FAQ } from "@/components/FAQ";
-import { HeroVideo } from "@/components/HeroVideo";
 import { ArrowRight } from "@/components/Icons";
-import { Split } from "@/components/Split";
 import { caseStudies, faqs, services } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -23,26 +21,34 @@ const technologies = ["Next.js", "React", "TypeScript", "Node.js", "Python", "Fl
 export default function HomePage() {
   return (
     <>
-      <section className="hero on-dark" aria-labelledby="hero-title" data-scrub="exit">
-        <HeroVideo />
+      <section className="hero on-dark" aria-labelledby="hero-title">
+        <div className="hero-media">
+          <Image src="/images/helix.webp" alt="" fill preload unoptimized sizes="100vw" />
+        </div>
         <div className="container hero-inner">
-          <p className="eyebrow hero-eyebrow">Digital products · Practical AI · Sustainable growth</p>
-          <h1 id="hero-title" data-reveal="split">
-            <Split text="Building Digital Experiences. Engineering What's Next." />
+          <p className="hero-eyebrow">Digital technology agency</p>
+          <h1 id="hero-title">
+            Digital products<br />built for <span>growth.</span>
           </h1>
           <p className="hero-lead">
-            From powerful websites and mobile apps to intelligent AI and considered digital marketing, we help turn ambitious ideas into useful digital
-            experiences.
+            We design and build websites, mobile apps and AI tools, then help you reach more customers with digital marketing.
           </p>
           <div className="btn-row hero-actions">
-            <Link href="/contact" className="btn btn--lime">
-              Let&apos;s build something <ArrowRight />
+            <Link href="/services" className="btn btn--lime">
+              Explore services <ArrowRight />
             </Link>
-            <Link href="/services" className="btn btn--ghost">
-              Explore our services
+            <Link href="/portfolio" className="btn btn--ghost">
+              View portfolio
             </Link>
           </div>
         </div>
+        <nav className="container hero-services" aria-label="Services">
+          {services.map(service => (
+            <Link key={service.slug} href={`/services#${service.slug}`}>
+              <small>{service.number}</small> {service.title} <ArrowRight size={18} />
+            </Link>
+          ))}
+        </nav>
       </section>
 
       <section className="section section--white">
@@ -155,7 +161,7 @@ export default function HomePage() {
       <section className="section--tight">
         <div className="container">
           <div className="media media--cinema" data-reveal="clip">
-            <Image src="/images/loft-office.jpg" alt="A bright, calm workspace for focused collaboration" fill sizes="(min-width: 1600px) 1600px, 100vw" />
+            <Image src="/images/studio-review.webp" alt="Two designers reviewing a dashboard with a lime-green growth chart" fill sizes="(min-width: 1600px) 1600px, 100vw" />
           </div>
         </div>
       </section>

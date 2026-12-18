@@ -27,17 +27,26 @@ export function Header() {
         toggleRef.current?.focus();
       }
     };
+    const desktop = window.matchMedia("(min-width: 820px)");
+    const onResize = () => {
+      if (desktop.matches) setOpen(false);
+    };
+    desktop.addEventListener("change", onResize);
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    return () => {
+      desktop.removeEventListener("change", onResize);
+      document.removeEventListener("keydown", onKey);
+    };
   }, [open]);
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
+  const section = pathname.replace(/^\/case-study\//, "/portfolio/").replace(/^\/post\//, "/blog/");
+  const isActive = (href: string) => section === href || section.startsWith(href + "/");
   const close = () => setOpen(false);
 
   const mobileNav = mainNav;
 
   return (
-    <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
+    <header className={`site-header${scrolled ? " is-scrolled" : ""}${pathname === "/" ? " home-header" : ""}`}>
       <div className="container">
         <nav className="nav-bar" aria-label="Primary">
           <Link href="/" className="wordmark" aria-label="Velnqora Labs home" onClick={close}>
@@ -54,7 +63,7 @@ export function Header() {
           </ul>
           <div className="nav-cta">
             <Link href="/contact" className="btn btn--primary">
-              Start a project
+              Start a project <span aria-hidden="true">↗</span>
             </Link>
           </div>
           <button

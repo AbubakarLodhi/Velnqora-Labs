@@ -1,11 +1,15 @@
 "use client";
 
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
-import { services } from "@/lib/data";
+import { services, site } from "@/lib/data";
 
 type Values = { name: string; email: string; company: string; service: string; budget: string; message: string };
 type Errors = Partial<Record<keyof Values, string>>;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+const web3Key = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
+const web3Endpoint = "https://api.web3forms.com/submit";
+const subject = "New project enquiry | Velnqora Labs";
 
 function validate(values: Values): Errors {
   const errors: Errors = {};
@@ -20,14 +24,14 @@ export function ContactForm({ defaultEmail = "" }: { defaultEmail?: string }) {
   const [values, setValues] = useState<Values>({ name: "", email: defaultEmail, company: "", service: "", budget: "", message: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [touched, setTouched] = useState<Partial<Record<keyof Values, boolean>>>({});
-  const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "accepted">("idle");
   const formRef = useRef<HTMLFormElement>(null);
-  const successRef = useRef<HTMLDivElement>(null);
 
   const set = (key: keyof Values, value: string) => {
     const next = { ...values, [key]: value };
     setValues(next);
+    setSubmitError("");
     if (touched[key]) setErrors(validate(next));
   };
 
@@ -36,8 +40,10 @@ export function ContactForm({ defaultEmail = "" }: { defaultEmail?: string }) {
     setErrors(validate(values));
   };
 
-  function onSubmit(event: FormEvent) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (status !== "idle") return;
+
     const nextErrors = validate(values);
     setErrors(nextErrors);
     setTouched({ name: true, email: true, company: true, service: true, budget: true, message: true });
@@ -48,31 +54,46 @@ export function ContactForm({ defaultEmail = "" }: { defaultEmail?: string }) {
       return;
     }
 
+    const fields = Object.fromEntries(new FormData(event.currentTarget));
+    if (fields.botcheck) return;
     setSubmitError("");
-    setSubmitted(true);
-    requestAnimationFrame(() => successRef.current?.focus());
+    setStatus("sending");
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 20000);
+    try {
+      const response = await fetch(web3Endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(fields),
+        signal: controller.signal,
+      });
+      if (!response.ok) throw new Error("Submission failed");
+      const result = await response.json();
+      if (result.success !== true) throw new Error("Submission unconfirmed");
+      setStatus("accepted");
+    } catch {
+      setStatus("idle");
+      setSubmitError(`We couldn't confirm your enquiry. Your details are still here. Please try again later or email ${site.email} directly.`);
+    } finally {
+      window.clearTimeout(timeout);
+    }
   }
 
-  if (submitted) {
+  if (!web3Key) {
     return (
-      <div className="success-panel" ref={successRef} tabIndex={-1} role="status">
-        <h2>Thanks, {values.name.split(" ")[0]}.</h2>
-        <p>
-          Your details are entered, but this form does not send or store submissions yet. Please connect a form service before using it to receive
-          project enquiries.
-        </p>
-        <button
-          type="button"
-          className="btn btn--primary"
-          onClick={() => {
-            setValues({ name: "", email: "", company: "", service: "", budget: "", message: "" });
-            setTouched({});
-            setErrors({});
-            setSubmitted(false);
-          }}
-        >
-          Start another enquiry
-        </button>
+      <div id="contact-form" className="form-card">
+        <h2 className="display-3">Email us about your project</h2>
+        <p>The enquiry form is temporarily unavailable. Send your project details to our team directly.</p>
+        <a className="link-arrow" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+    );
+  }
+
+  if (status === "accepted") {
+    return (
+      <div id="contact-form" className="success-panel" role="status">
+        <h2>Thank you, {values.name.trim()}.</h2>
+        <p>Your project enquiry has been submitted.</p>
       </div>
     );
   }
@@ -81,6 +102,7 @@ export function ContactForm({ defaultEmail = "" }: { defaultEmail?: string }) {
     id: `cf-${key}`,
     name: key,
     value: values[key],
+    disabled: status === "sending",
     onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => set(key, event.target.value),
     onBlur: () => blur(key),
     "aria-invalid": touched[key] && !!errors[key],
@@ -95,12 +117,23 @@ export function ContactForm({ defaultEmail = "" }: { defaultEmail?: string }) {
     ) : null;
 
   return (
-    <form ref={formRef} className="form-card" method="post" onSubmit={onSubmit} noValidate aria-label="Project enquiry form">
-      <p className="form-note">Your details stay in this browser; this form is not connected to a submission service.</p>
+    <form
+      id="contact-form"
+      ref={formRef}
+      className="form-card"
+      action={web3Endpoint}
+      method="post"
+      onSubmit={onSubmit}
+      aria-label="Project enquiry form"
+    >
+      <input type="hidden" name="access_key" value={web3Key} />
+      <input type="hidden" name="subject" value={subject} />
+      <input type="checkbox" name="botcheck" hidden tabIndex={-1} />
+      <p className="form-note">Web3Forms forwards your enquiry to our team. Please leave out passwords and sensitive information.</p>
       <div className="form-grid">
         <div className="field">
           <label htmlFor="cf-name">Name</label>
-          <input type="text" autoComplete="name" required {...fieldProps("name")} />
+          <input type="text" minLength={2} autoComplete="name" required {...fieldProps("name")} />
           {error("name")}
         </div>
         <div className="field">
@@ -135,7 +168,7 @@ export function ContactForm({ defaultEmail = "" }: { defaultEmail?: string }) {
         </div>
         <div className="field full">
           <label htmlFor="cf-message">Project description</label>
-          <textarea required placeholder="What are you looking to build, improve, or explore?" {...fieldProps("message")} />
+          <textarea minLength={10} required placeholder="What are you looking to build, improve, or explore?" {...fieldProps("message")} />
           {error("message")}
         </div>
         {submitError && (
@@ -144,8 +177,8 @@ export function ContactForm({ defaultEmail = "" }: { defaultEmail?: string }) {
           </p>
         )}
         <div className="full">
-          <button type="submit" className="btn btn--primary">
-            Send project enquiry
+          <button type="submit" className="btn btn--primary" disabled={status === "sending"}>
+            {status === "sending" ? "Sending..." : "Send enquiry"}
           </button>
         </div>
       </div>

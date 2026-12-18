@@ -10,6 +10,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const display = Inter_Tight({ subsets: ["latin"], variable: "--font-display-face", weight: ["400", "500", "600"], display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: { default: "Velnqora Labs | Digital Technology Agency", template: "%s | Velnqora Labs" },
   description:
     "A digital technology agency building custom websites, mobile applications, AI and machine learning solutions, and digital marketing strategies.",

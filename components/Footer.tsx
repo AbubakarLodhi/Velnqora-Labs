@@ -37,6 +37,7 @@ export function Footer() {
         </div>
         <div className="footer-bottom">
           <p>© {new Date().getFullYear()} Velnqora Labs</p>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
           <p>Digital experiences, thoughtfully engineered.</p>
         </div>
       </div>

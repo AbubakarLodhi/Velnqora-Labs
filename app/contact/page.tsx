@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/Blocks";
 import { ContactForm } from "@/components/ContactForm";
 import { ArrowRight } from "@/components/Icons";
+import { site } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Contact Velnqora Labs",
@@ -12,10 +13,11 @@ export const metadata: Metadata = {
   },
 };
 
-type SearchParams = Promise<{ email?: string }>;
+type SearchParams = Promise<{ email?: string | string[] }>;
 
 export default async function ContactPage({ searchParams }: { searchParams: SearchParams }) {
-  const { email } = await searchParams;
+  const { email: input } = await searchParams;
+  const email = Array.isArray(input) ? input[0] : input;
 
   return (
     <>
@@ -25,7 +27,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Sear
         title="Tell us what you’re looking to make possible."
         lead="Share a little about your project, what you want to achieve, and where you are in the process. A clear brief starts with a few useful details."
       />
-      <section className="section" style={{ paddingTop: 0 }} id="contact-form">
+      <section className="section" style={{ paddingTop: 0 }}>
         <div className="container contact-layout">
           <aside className="contact-intro">
             <h2 className="display-3">A good place to start</h2>
@@ -36,10 +38,10 @@ export default async function ContactPage({ searchParams }: { searchParams: Sear
               <li>Any timing, budget, or technical considerations</li>
             </ul>
             <p className="contact-notice">
-              This form is a front-end demonstration. It currently does not transmit or store enquiries; connect a submission service before launch.
+              Prefer to email us directly? <a href={`mailto:${site.email}`}>{site.email}</a>
             </p>
             <a className="link-arrow" href="#contact-form">
-              Jump to the project form <ArrowRight size={16} />
+              Contact our team <ArrowRight size={16} />
             </a>
           </aside>
           <ContactForm key={email ?? ""} defaultEmail={email ?? ""} />

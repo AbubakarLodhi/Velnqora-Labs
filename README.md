@@ -79,7 +79,11 @@ To add content, append to the arrays in `lib/data.ts`; detail pages are generate
 
 ## Placeholders to replace before launch
 
-- **Forms** — `components/ContactForm.tsx` and `components/EmailCapture.tsx` validate in the browser and show a local success message; nothing is sent. Add a route handler (e.g. `app/api/contact/route.ts`) that forwards to your CRM/email provider at the marked comments.
+- **Project enquiries** use Web3Forms. Without a configured key the contact page shows a direct email link.
 - **Password page** — `components/PasswordGate.tsx` uses a hard-coded demo password (`velnqora`). Use middleware + server-side auth for real protection.
 - **Content** — client names, metrics, testimonials, team, address/phone and email (`hello@velnqoralabs.example`) are sample content. Pricing amounts are placeholders, labelled on the site as not real offers.
 - **Imagery** — photos in `public/images` are from Unsplash (Unsplash License). `public/video/hero.{webm,mp4}` was rendered locally from those photos with ffmpeg (slow pan/zoom + crossfades) and `images/hero-poster.jpg` is its first frame. Swap in brand footage at the same paths; the poster is shown underneath as a fallback.
+
+## Web3Forms setup
+
+To use Web3Forms, create a form at https://web3forms.com/ for the business inbox. Set `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` to its public form access key in `.env.local` and the deployment environment. Restart development or rebuild production. When configured, only Web3Forms receives the submission. Verify delivery with a test before launch.

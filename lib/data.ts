@@ -1,5 +1,6 @@
 export const site = {
   name: "Velnqora Labs",
+  email: "velnqoralabs@gmail.com",
   tagline: "Building digital experiences. Engineering what's next.",
 };
 
@@ -171,8 +172,8 @@ export const caseStudies: CaseStudy[] = [
     challenge: "Help a growing product brand bring its catalogue, product stories, and checkout into one clear online experience.",
     approach: ["Organise products around intuitive categories and useful filters.", "Create detailed product pages with clear, scannable information.", "Design a responsive cart and checkout journey."],
     outcome: "The concept brings discovery, product detail, and checkout into a cohesive storefront direction. It is a design exercise, not a live store or reported client result.",
-    image: "/images/desk-topdown.jpg",
-    imageAlt: "E-commerce storefront concept shown in a product design workspace",
+    image: "/images/storefront.webp",
+    imageAlt: "Furniture storefront with a featured lounge chair on a laptop",
   },
   {
     slug: "saas-operations-dashboard",
@@ -182,8 +183,8 @@ export const caseStudies: CaseStudy[] = [
     challenge: "Give a busy operations team a clearer view of work in progress without overwhelming them with charts and disconnected screens.",
     approach: ["Prioritise the information people need to act on each day.", "Bring key status, activity, and reporting into one interface.", "Use consistent patterns to make the dashboard easier to scan."],
     outcome: "The concept demonstrates a calmer, more connected product experience. It does not represent a deployed platform or measured business result.",
-    image: "/images/analytics.jpg",
-    imageAlt: "Concept dashboard and analytics interface displayed on a laptop",
+    image: "/images/operations.webp",
+    imageAlt: "Operations dashboard showing order volume and fulfilment by channel",
   },
   {
     slug: "ai-support-assistant",
@@ -193,8 +194,8 @@ export const caseStudies: CaseStudy[] = [
     challenge: "Help customers resolve common questions quickly while making it clear when a conversation needs human support.",
     approach: ["Design a conversational interface with clear, helpful prompts.", "Ground suggested answers in a defined source of information.", "Include transparent handoff points for questions that need a person."],
     outcome: "The concept explores a responsible support journey with visible human oversight. It is not a deployed AI service or a performance claim.",
-    image: "/images/meeting-laptop.jpg",
-    imageAlt: "AI customer-support assistant concept discussed on a laptop",
+    image: "/images/assistant.webp",
+    imageAlt: "Mobile AI assistant helping a customer with a connection issue",
   },
   {
     slug: "mobile-companion-app",
@@ -344,6 +345,7 @@ export const values = [
 ];
 
 export const imageCredits = [
+  "The homepage dashboard review scene is an AI-generated illustration.",
   "Photography in this design: Unsplash (unsplash.com), subject to its applicable license.",
   "The 3D website-build animation and poster are original assets created for this site.",
 ];
