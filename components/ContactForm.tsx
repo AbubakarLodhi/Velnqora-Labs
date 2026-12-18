@@ -7,7 +7,8 @@ type Values = { name: string; email: string; company: string; service: string; b
 type Errors = Partial<Record<keyof Values, string>>;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-const web3Key = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
+// Web3Forms uses a public form identifier. Deployments can override the business inbox.
+const web3Key = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() || "26c22204-b805-458e-804a-e23d9abb1217";
 const web3Endpoint = "https://api.web3forms.com/submit";
 const subject = "New project enquiry | Velnqora Labs";
 
@@ -77,16 +78,6 @@ export function ContactForm({ defaultEmail = "" }: { defaultEmail?: string }) {
     } finally {
       window.clearTimeout(timeout);
     }
-  }
-
-  if (!web3Key) {
-    return (
-      <div id="contact-form" className="form-card">
-        <h2 className="display-3">Email us about your project</h2>
-        <p>The enquiry form is temporarily unavailable. Send your project details to our team directly.</p>
-        <a className="link-arrow" href={`mailto:${site.email}`}>{site.email}</a>
-      </div>
-    );
   }
 
   if (status === "accepted") {
