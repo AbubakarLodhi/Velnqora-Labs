@@ -8,10 +8,10 @@ import { services } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Web, App, AI & Digital Marketing Services",
   description:
-    "Explore Velnqora Labs services: custom web development, mobile app development, AI and machine learning solutions, and digital marketing.",
+    "Explore Velnqora Labs services: custom web development, mobile app development, AI automation, machine learning solutions, and digital marketing.",
   openGraph: {
     title: "Digital Technology Services | Velnqora Labs",
-    description: "Custom web development, mobile applications, practical AI, and digital marketing for growing businesses.",
+    description: "Custom web development, mobile applications, AI automation, machine learning, and digital marketing for growing businesses.",
   },
 };
 
@@ -79,8 +79,8 @@ export default function ServicesPage() {
                       </li>
                     ))}
                   </ol>
-                  <Link href="/contact" className="btn btn--primary">
-                    Talk about {service.title.toLowerCase()} <ArrowRight />
+                  <Link href={`/contact?service=${service.slug}#contact-form`} className="btn btn--primary">
+                    Discuss {service.title} <ArrowRight />
                   </Link>
                 </div>
 

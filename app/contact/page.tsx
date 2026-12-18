@@ -2,21 +2,22 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/Blocks";
 import { ContactForm } from "@/components/ContactForm";
 import { ArrowRight } from "@/components/Icons";
-import { site } from "@/lib/data";
+import { services, site } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Contact Velnqora Labs",
-  description: "Tell Velnqora Labs about your website, mobile app, AI, or digital marketing project.",
+  description: "Tell Velnqora Labs about your website, mobile app, AI automation, machine learning, or digital marketing project.",
   openGraph: {
     title: "Start a Project with Velnqora Labs",
     description: "Share what you want to build, improve, or explore with our digital technology team.",
   },
 };
 
-type SearchParams = Promise<{ email?: string | string[] }>;
+type SearchParams = Promise<{ email?: string | string[]; service?: string }>;
 
 export default async function ContactPage({ searchParams }: { searchParams: SearchParams }) {
-  const { email: input } = await searchParams;
+  const { email: input, service } = await searchParams;
+  const selectedService = services.find((item) => item.slug === service)?.title ?? "";
   const email = Array.isArray(input) ? input[0] : input;
 
   return (
@@ -44,7 +45,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Sear
               Contact our team <ArrowRight size={16} />
             </a>
           </aside>
-          <ContactForm key={email ?? ""} defaultEmail={email ?? ""} />
+          <ContactForm key={JSON.stringify([email, selectedService])} defaultEmail={email ?? ""} defaultService={selectedService} />
         </div>
       </section>
     </>

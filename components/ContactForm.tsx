@@ -21,8 +21,8 @@ function validate(values: Values): Errors {
   return errors;
 }
 
-export function ContactForm({ defaultEmail = "" }: { defaultEmail?: string }) {
-  const [values, setValues] = useState<Values>({ name: "", email: defaultEmail, company: "", service: "", budget: "", message: "" });
+export function ContactForm({ defaultEmail = "", defaultService = "" }: { defaultEmail?: string; defaultService?: string }) {
+  const [values, setValues] = useState<Values>({ name: "", email: defaultEmail, company: "", service: defaultService, budget: "", message: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [touched, setTouched] = useState<Partial<Record<keyof Values, boolean>>>({});
   const [submitError, setSubmitError] = useState("");

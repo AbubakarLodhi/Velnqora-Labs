@@ -9,7 +9,7 @@ import { caseStudies, faqs, services } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Web Development, Apps & AI Solutions",
   description:
-    "Velnqora Labs is a digital technology agency building custom websites, mobile apps, AI and machine learning solutions, and digital marketing strategies.",
+    "Velnqora Labs is a digital technology agency building custom websites, mobile apps, AI automation, machine learning solutions, and digital marketing strategies.",
   openGraph: {
     title: "Velnqora Labs | Digital Products, AI & Growth",
     description: "Build a more useful digital future with a thoughtful technology partner.",
@@ -31,7 +31,7 @@ export default function HomePage() {
             Digital products<br />built for <span>growth.</span>
           </h1>
           <p className="hero-lead">
-            We design and build websites, mobile apps and AI tools, then help you reach more customers with digital marketing.
+            We build websites and mobile apps, automate routine work with AI, and help you reach more customers through digital marketing.
           </p>
           <div className="btn-row hero-actions">
             <Link href="/services" className="btn btn--lime">
